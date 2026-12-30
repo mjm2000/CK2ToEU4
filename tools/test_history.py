@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Tests the scripts that history.py is made of. python3 tools/test_history.py"""
-import collections, copy, sys, tempfile, unittest
+import collections, copy, struct, sys, tempfile, unittest
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "CK2ToEU4/Data_Files/scripts"))
-import chapters, events, shared
+import chapters, divided_colonies, events, shared
 from events import EU4Events as Events
 
 
@@ -152,6 +152,34 @@ class Tests(unittest.TestCase):
             mod.files, mod.culture = lambda name: [Path(folder) / name / "x.txt"], {"KHA": "mongol"}
             rows = {tag: [mod.own_series(tag)[slot] for slot in range(1, 6)] for tag in ("BNG", "OIR", "KHA", "FRA")}
         self.assertEqual(rows, {"BNG": [5, 0, 0, 0, 0], "OIR": [0, 3, 0, 0, 0], "KHA": [0, 3, 0, 0, 0], "FRA": [0, 0, 0, 0, 0]})
+
+
+class DividedColoniesTests(unittest.TestCase):
+    base = "a = 1\nb = 2\nc = 3\nd = 4"
+
+    def test_changes_of_both_are_kept(self):
+        self.assertEqual(divided_colonies.merge(self.base, "x = 0\n" + self.base, "a = 1\nb = 5\nc = 3\nd = 4\ne = 6"),
+                         ("x = 0\na = 1\nb = 5\nc = 3\nd = 4\ne = 6", 0))
+
+    def test_a_change_without_a_place_is_counted(self):
+        self.assertEqual(divided_colonies.merge(self.base, "a = 1\nc = 3\nd = 4", "a = 1\nb = 5\nc = 3\nd = 4"), ("a = 1\nc = 3\nd = 4", 1))
+
+    def test_comments_are_no_change(self):
+        self.assertEqual(divided_colonies.merge(self.base, self.base, "a = 1 # one\nb = 2\n# more\nc = 3\nd = 4"), (self.base, 0))
+
+    def test_strips_are_joined(self):
+        def strip(*icons):
+            header = bytearray(128)
+            header[:4] = b"DDS "
+            for place, value in ((12, 2), (16, 2 * len(icons)), (88, 32)):
+                struct.pack_into("<I", header, place, value)
+            return bytes(header) + b"".join(bytes([i]) * 8 for _ in range(2) for i in icons)
+        width, height, rows = divided_colonies.picture(divided_colonies.join_strips(strip(1, 2, 3), strip(1, 7, 8), 1))
+        self.assertEqual((width, height, rows), (10, 2, [b"".join(bytes([i]) * 8 for i in (1, 2, 3, 7, 8))] * 2))
+
+    def test_only_files_of_the_mod_are_taken(self):
+        names = ["common/a.txt", "descriptor.mod", "../common/a.txt", "/common/a.txt", ".git/config", "history/wars/a.txt", "submods/x/common/a.txt"]
+        self.assertEqual([n for n in names if divided_colonies.wanted(n)], ["common/a.txt"])
 
 
 if __name__ == "__main__":

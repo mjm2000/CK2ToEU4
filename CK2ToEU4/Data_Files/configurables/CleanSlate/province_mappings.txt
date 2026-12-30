@@ -863,7 +863,7 @@
 	link = { ck2 = 1580 eu4 = 2767 } # Aksum -> Enderta
 	link = { comment = "# Duchy of Wag" }
 	link = { comment = "# Duchy of Semien" }
-	link = { ck2 = 1577 ck2 = 1437 eu4 = 2771 } # Semien, Gilan -> Semien
+	link = { ck2 = 1577 eu4 = 2771 } # Semien -> Semien
 	link = { comment = "# Duchy of Gondar" }
 	link = { ck2 = 1576 eu4 = 1224 } # Gondar -> Gonder
 	link = { ck2 = 1575 eu4 = 1214 } # Begemder -> Wollo

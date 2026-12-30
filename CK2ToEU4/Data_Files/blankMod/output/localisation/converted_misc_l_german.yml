@@ -66,4 +66,4 @@
  desc_wonder_house_of_wisdom:0 "Eine großartige Universität, die einen Großteil des Wissens der Welt beherbergt."
  wonder_underground_city_petra:0 "Petra"
  desc_wonder_underground_city_petra:0 "Die große Wüstenstadt Petra existiert seit Hunderten von Jahren"
-
+ converter_start_screen_desc:0 "[Root.GetName] verdankt seinen Platz in der Welt den Taten der vergangenen Jahrhunderte, und nicht denen, von denen die Geschichtsbücher erzählen. Herrschaft: [Root.Monarch.GetName]. Kultur: [Root.Culture.GetName]. Religion: [Root.Religion.GetName].\n\nDie Grenzen, Dynastien und Religionen um uns herum sind die, die Eure Partie §YCrusader Kings II§! hinterlassen hat. Alte Nachbarn können verschwunden sein, und unbekannte an ihre Stelle getreten. Ein Blick auf die Karte lohnt sich, bevor die ersten Gesandten aufbrechen."

@@ -5,6 +5,7 @@
 #include "../CK2World/Provinces/Barony.h"
 #include "../CK2World/Titles/Title.h"
 #include "../Configuration/Configuration.h"
+#include "../Mappers/ModOverride/ModOverride.h"
 #include "CommonFunctions.h"
 #include "Log.h"
 #include "OSCompatibilityLayer.h"
@@ -18,20 +19,7 @@ EU4::World::World(const CK2::World& sourceWorld, const Configuration& theConfigu
 {
 	Log(LogLevel::Info) << "*** Hello EU4, let's get painting. ***";
 	// Do we have an override mod?
-	std::string overrideModPath;
-	bool foundCleanSlate = false;
-	bool foundTianxia = false;
-	for (const auto& mod: sourceWorld.getMods())
-	{
-		if (mod.name == "CleanSlate")
-			foundCleanSlate = true;
-		if (mod.name == "Tianxia: Silk Road Expansion" || mod.name == "Tianxia")
-			foundTianxia = true;
-	}
-	if (foundCleanSlate && !foundTianxia)
-		overrideModPath = "CleanSlate";
-	else if (foundTianxia)
-		overrideModPath = "Tianxia";
+	const auto overrideModPath = mappers::findModOverride(sourceWorld.getMods());
 
 	cultureMapper.initCultureMapper(overrideModPath);
 	governmentsMapper.initGovernmentsMapper(overrideModPath);

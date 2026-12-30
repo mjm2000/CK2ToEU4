@@ -50,5 +50,3 @@ ZLT = "countries/Zealots.txt"
 #The Fraticelli Pope
 FAP = "countries/Fraticelli.txt"
 
-#Other
-ASY = "countries/Assyria.txt"

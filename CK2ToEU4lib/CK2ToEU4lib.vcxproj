@@ -48,7 +48,9 @@
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\EU4World.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outAgreement.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outCountry.cpp" />
+    <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\FlagCopier.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\HistoryScripts.cpp" />
+    <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\StartScreen.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outHistoryDigest.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outModFile.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outMonument.cpp" />
@@ -72,6 +74,7 @@
     <ClCompile Include="..\CK2ToEU4\Source\Mappers\MonumentsMapper\InternalModifiers.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\Mappers\MonumentsMapper\MonumentsMapper.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\Mappers\MonumentsMapper\MonumentsMapping.cpp" />
+    <ClCompile Include="..\CK2ToEU4\Source\Mappers\ModOverride\ModOverride.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\Mappers\PersonalityScraper\PersonalityScraper.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\Mappers\PrimaryTagMapper\PrimaryTagCulture.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\Mappers\PrimaryTagMapper\PrimaryTagCultureGroup.cpp" />
@@ -138,7 +141,9 @@
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\EU4World.h" />
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\outAgreement.h" />
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\outCountry.h" />
+    <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\FlagCopier.h" />
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\HistoryScripts.h" />
+    <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\StartScreen.h" />
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\outModFile.h" />
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\outMonument.h" />
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\outProvince.h" />
@@ -160,6 +165,7 @@
     <ClInclude Include="..\CK2ToEU4\Source\Mappers\MonumentsMapper\InternalModifiers.h" />
     <ClInclude Include="..\CK2ToEU4\Source\Mappers\MonumentsMapper\MonumentsMapper.h" />
     <ClInclude Include="..\CK2ToEU4\Source\Mappers\MonumentsMapper\MonumentsMapping.h" />
+    <ClInclude Include="..\CK2ToEU4\Source\Mappers\ModOverride\ModOverride.h" />
     <ClInclude Include="..\CK2ToEU4\Source\Mappers\PersonalityScraper\PersonalityScraper.h" />
     <ClInclude Include="..\CK2ToEU4\Source\Mappers\PrimaryTagMapper\PrimaryTagCulture.h" />
     <ClInclude Include="..\CK2ToEU4\Source\Mappers\PrimaryTagMapper\PrimaryTagCultureGroup.h" />

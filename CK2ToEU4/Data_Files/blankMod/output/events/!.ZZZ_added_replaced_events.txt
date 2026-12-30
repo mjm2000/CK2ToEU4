@@ -340,3 +340,57 @@ country_event = {
 		ai_chance = { factor = 1 } #AI should pick this if the event somehow triggers despite none of the above being possible.
 	}
 }
+
+# The game starts these for France and Muscovy because of history that did not happen in a converted world.
+namespace = flavor_fra
+country_event = { # The Hundred Years' War. Only sets up the general for the missions.
+	id = flavor_fra.206
+	title = flavor_fra.206.t
+	desc = flavor_fra.206.d
+	picture = wihgfx_FEMALE_GENERAL_eventPicture
+	is_triggered_only = yes
+	fire_only_once = yes
+	hidden = yes
+	trigger = {
+		has_dlc = "Domination"
+		tag = FRA
+		NOT = { is_year = 1445 }
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { mission_completed = fra_refine_bombards } }
+			set_variable = {
+				which = jean_bureau_battles_won
+				value = 0
+			}
+		}
+	}
+	option = { name = flavor_fra.206.a }
+}
+
+namespace = flavor_mos
+country_event = { # The Tatar Yoke, only for a Muscovy that is under one.
+	id = flavor_mos.1
+	title = flavor_mos.1.t
+	desc = flavor_mos.1.desc
+	picture = TRIBUTE_TO_TATARS_eventPicture
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		has_dlc = "Domination"
+		tag = MOS
+		NOT = { is_year = 1480 }
+		is_subject = yes
+		overlord = { government = tribal }
+	}
+	option = {
+		name = flavor_mos.1.a
+		add_country_modifier = {
+			name = the_tatar_yoke
+			duration = -1
+			desc = the_tatar_yoke_desc
+		}
+		custom_tooltip = flavor_mos.1.a.tt
+		ai_chance = { factor = 1 }
+	}
+}

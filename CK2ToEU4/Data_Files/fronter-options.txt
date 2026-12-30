@@ -351,6 +351,25 @@ option = {
 	}
 }
 option = {
+	name = divided_colonies
+	displayName = DIVCOL
+	tooltip = DIVCOLTIP
+	radioSelector = {
+		radioOption = {
+			name = no
+			displayName = DIVCOL1
+			tooltip = DIVCOL1TIP
+			default = true
+		}
+		radioOption = {
+			name = yes
+			displayName = DIVCOL2
+			tooltip = DIVCOL2TIP
+			default = false
+		}
+	}
+}
+option = {
 	name = test_mod
 	displayName = TESTMOD
 	tooltip = TESTMODTIP

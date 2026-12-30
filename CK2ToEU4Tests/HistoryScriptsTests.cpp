@@ -10,6 +10,7 @@ TEST(CK2ToEU4_HistoryScriptsTests, extrasDefaultToOff)
 	EXPECT_FALSE(testConfiguration.getAiEvents());
 	EXPECT_FALSE(testConfiguration.getHistory());
 	EXPECT_FALSE(testConfiguration.getTestMod());
+	EXPECT_FALSE(testConfiguration.getDividedColonies());
 }
 
 TEST(CK2ToEU4_HistoryScriptsTests, testingAloneAddsNoHistory)
@@ -19,6 +20,15 @@ TEST(CK2ToEU4_HistoryScriptsTests, testingAloneAddsNoHistory)
 
 	EXPECT_FALSE(testConfiguration.getHistory());
 	EXPECT_TRUE(testConfiguration.getTestMod());
+}
+
+TEST(CK2ToEU4_HistoryScriptsTests, dividedColoniesAddsNoHistory)
+{
+	std::stringstream input("divided_colonies = \"yes\"\ntest_mod = \"yes\"");
+	const Configuration testConfiguration(input);
+
+	EXPECT_FALSE(testConfiguration.getHistory());
+	EXPECT_TRUE(testConfiguration.getDividedColonies());
 }
 
 TEST(CK2ToEU4_HistoryScriptsTests, anyExtraAddsHistory)

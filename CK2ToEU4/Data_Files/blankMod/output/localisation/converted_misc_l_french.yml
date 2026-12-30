@@ -67,4 +67,4 @@
  desc_wonder_house_of_wisdom:0 "Une grande université, abritant une grande partie de la connaissance du monde."
  wonder_underground_city_petra:0 "Pétra"
  desc_wonder_underground_city_petra:0 "La grande ville du désert de Petra existe depuis des centaines d'années"
- 
+ converter_start_screen_desc:0 "[Root.GetName] doit sa place dans le monde aux hauts faits des siècles passés, et non à ceux que racontent les livres d'histoire. Dirigeant : [Root.Monarch.GetName]. Culture : [Root.Culture.GetName]. Religion : [Root.Religion.GetName].\n\nLes frontières, les dynasties et les religions qui nous entourent sont celles que votre partie de §YCrusader Kings II§! a laissées. D'anciens voisins ont pu disparaître, et des inconnus prendre leur place. Mieux vaut regarder la carte avant d'envoyer les premiers émissaires."

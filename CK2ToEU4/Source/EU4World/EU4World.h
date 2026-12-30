@@ -57,6 +57,7 @@ class World
 	void outputLocalization(const Configuration& theConfiguration, bool invasion, bool greekReformation) const;
 	void verifyReligionsAndCultures();
 	void linkProvincesToCountries();
+	void outputStartScreen(const Configuration& theConfiguration) const;
 	void outputFlags(const Configuration& theConfiguration, const CK2::World& sourceWorld) const;
 	void outputHistoryDigest(const Configuration& theConfiguration, const CK2::World& sourceWorld) const;
 	void outputBookmark(const Configuration& theConfiguration, date conversionDate) const;

@@ -84,6 +84,12 @@ A: The missions stand in the mission window, below the ones that a country alrea
 Q: What are the old realms and the great rivalry?
 A: Two storylines of linked events. In the first, conquered realms inside of up to 6 large countries ask for their freedom; they can be won over, put down or let go. In the second, two strong old enemies quarrel over the land between them, which can end in a peace, a humiliation or a war. Who takes part comes from your campaign. They need Python 3 but no Claude.
 
+Q: How do I play with Divided Colonies?
+A: Subscribe to it, or put its files in a folder DividedColonies next to the converter, and choose that option. The converted mod then holds both, so turn on only the converted mod in EU4. Your history always wins over that of Divided Colonies. A few of its countries get other tags, because the converter uses those already; the log lists them. For a mod that is already converted: python3 scripts/divided_colonies.py output/NAME
+
+Q: Can I convert Crusader Kings II Plus?
+A: Yes, both CK2Plus with CleanSlate and the all-in-one version. Turn the mods on in the converter's window.
+
 Q: How do I see the new events without waiting for them?
 A: history_texts/list.txt in the folder of the mod lists them. Play as the country of the event, open the game's console and type for example: event history_scripts.1000
 

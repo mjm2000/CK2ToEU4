@@ -113,7 +113,7 @@ void Configuration::registerKeys()
 		development = DEVELOPMENT(std::stoi(developmentString.getString()));
 		Log(LogLevel::Info) << "Development set to: " << developmentString.getString();
 	});
-	for (const std::string option: {"ai_events", "old_realms", "great_rivalry", "history_missions", "history_decisions", "test_mod"})
+	for (const std::string option: {"ai_events", "old_realms", "great_rivalry", "history_missions", "history_decisions", "divided_colonies", "test_mod"})
 		registerKeyword(option, [this, option](const std::string& unused, std::istream& theStream) {
 			const commonItems::singleString optionString(theStream);
 			if (optionString.getString() == "yes")

@@ -234,7 +234,13 @@
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outCountry.cpp">
       <Filter>EU4World\Output</Filter>
     </ClCompile>
+    <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\FlagCopier.cpp">
+      <Filter>EU4World\Output</Filter>
+    </ClCompile>
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\HistoryScripts.cpp">
+      <Filter>EU4World\Output</Filter>
+    </ClCompile>
+    <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\StartScreen.cpp">
       <Filter>EU4World\Output</Filter>
     </ClCompile>
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outHistoryDigest.cpp">
@@ -344,6 +350,9 @@
     </ClCompile>
     <ClCompile Include="..\CK2ToEU4\Source\Mappers\RulerPersonalitiesMapper\RulerPersonalitiesMapping.cpp">
       <Filter>Mappers\RulerPersonalitiesMapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\CK2ToEU4\Source\Mappers\ModOverride\ModOverride.cpp">
+      <Filter>Mappers</Filter>
     </ClCompile>
     <ClCompile Include="..\CK2ToEU4\Source\Mappers\PersonalityScraper\PersonalityScraper.cpp">
       <Filter>Mappers\PersonalityScraper</Filter>
@@ -506,7 +515,13 @@
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\outCountry.h">
       <Filter>EU4World\Output</Filter>
     </ClInclude>
+    <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\FlagCopier.h">
+      <Filter>EU4World\Output</Filter>
+    </ClInclude>
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\HistoryScripts.h">
+      <Filter>EU4World\Output</Filter>
+    </ClInclude>
+    <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\StartScreen.h">
       <Filter>EU4World\Output</Filter>
     </ClInclude>
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\outModFile.h">
@@ -604,6 +619,9 @@
     </ClInclude>
     <ClInclude Include="..\CK2ToEU4\Source\Mappers\RulerPersonalitiesMapper\RulerPersonalitiesMapping.h">
       <Filter>Mappers\RulerPersonalitiesMapper</Filter>
+    </ClInclude>
+    <ClInclude Include="..\CK2ToEU4\Source\Mappers\ModOverride\ModOverride.h">
+      <Filter>Mappers</Filter>
     </ClInclude>
     <ClInclude Include="..\CK2ToEU4\Source\Mappers\PersonalityScraper\PersonalityScraper.h">
       <Filter>Mappers\PersonalityScraper</Filter>

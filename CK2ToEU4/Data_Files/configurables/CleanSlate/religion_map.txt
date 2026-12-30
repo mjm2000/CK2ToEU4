@@ -5,8 +5,8 @@
 # Pagan
 
 link = { eu4 = pagan_religion ck2 = pagan ck2 = semitic_pagan_reformed ck2 = semitic_pagan ck2 = semitic_pagan_heresy ck2 = assyrian_pagan }
-link = { eu4 = norse_pagan ck2 = norse_pagan ck2 = germanic_pagan ck2 = west_pagan }
-link = { eu4 = norse_pagan_reformed ck2 = norse_pagan_reformed ck2 = germanic_pagan_reformed }
+link = { eu4 = norse_pagan ck2 = norse_pagan ck2 = germanic_pagan ck2 = german_pagan ck2 = west_pagan }
+link = { eu4 = norse_pagan_reformed ck2 = norse_pagan_reformed ck2 = germanic_pagan_reformed ck2 = german_pagan_reformed }
 link = { eu4 = tengri_pagan ck2 = tengri_pagan ck2 = scythian_pagan }
 link = { eu4 = tengri_pagan_reformed ck2 = tengri_pagan_reformed ck2 = scythian_pagan_reformed }
 link = { eu4 = baltic_pagan ck2 = baltic_pagan }
@@ -15,8 +15,8 @@ link = { eu4 = finnish_pagan ck2 = finnish_pagan }
 link = { eu4 = finnish_pagan_reformed ck2 = finnish_pagan_reformed }
 link = { eu4 = slavic_pagan ck2 = slavic_pagan }
 link = { eu4 = slavic_pagan_reformed ck2 = slavic_pagan_reformed }
-link = { eu4 = shamanism ck2 = west_african_pagan ck2 = dravidian_pagan_reformed ck2 = dravidian_pagan ck2 = central_african_pagan_reformed ck2 = central_african_pagan ck2 = gurzil ck2 = msoura_pagan ck2 = east_african_pagan }
-link = { eu4 = west_african_pagan_reformed ck2 = west_african_pagan_reformed ck2 = east_african_pagan_reformed  }
+link = { eu4 = shamanism ck2 = west_african_pagan ck2 = dravidian_pagan_reformed ck2 = dravidian_pagan ck2 = central_african_pagan_reformed ck2 = central_african_pagan ck2 = gurzil ck2 = berber_pagan ck2 = msoura_pagan ck2 = east_african_pagan }
+link = { eu4 = west_african_pagan_reformed ck2 = west_african_pagan_reformed ck2 = berber_pagan_reformed ck2 = east_african_pagan_reformed  }
 link = { eu4 = hellenic_pagan ck2 = hellenic_pagan ck2 = illyran_pagan ck2 = mastimani ck2 = titan_pagan }
 link = { eu4 = hellenic_pagan_reformed ck2 = hellenic_pagan_reformed ck2 = illyran_pagan_reformed ck2 = neoplatonist ck2 = promethean_pagan }
 link = { eu4 = zun_pagan ck2 = zun_pagan ck2 = african_solar_pagan ck2 = latin_solar_pagan ck2 = mandulis_pagan }
@@ -30,10 +30,10 @@ link = { eu4 = iberian_pagan ck2 = iberian ck2 = vasconic_pagan }
 link = { eu4 = iberian_pagan_reformed ck2 = iberian_reformed ck2 = vasconic_pagan_reformed }
 link = { eu4 = megalithic_pagan ck2 = megalithic }
 link = { eu4 = megalithic_pagan_reformed ck2 = megalithic_reformed }
-link = { eu4 = canaanite_pagan ck2 = canaanite }
-link = { eu4 = canaanite_pagan_reformed ck2 = canaanite_reformed }
-link = { eu4 = arabic_pagan ck2 = arabic }
-link = { eu4 = arabic_pagan_reformed ck2 = arabic_reformed }
+link = { eu4 = canaanite_pagan ck2 = canaanite ck2 = canaan_pagan }
+link = { eu4 = canaanite_pagan_reformed ck2 = canaanite_reformed ck2 = canaan_pagan_reformed }
+link = { eu4 = arabic_pagan ck2 = arabic ck2 = arabic_pagan }
+link = { eu4 = arabic_pagan_reformed ck2 = arabic_reformed ck2 = arabic_pagan_reformed }
 link = { eu4 = cybelene_pagan ck2 = cybelene ck2 = cybelian_pagan }
 link = { eu4 = cybelene_pagan_reformed ck2 = cybelene_reformed }
 link = { eu4 = sumerian_pagan ck2 = sumerian }
@@ -46,8 +46,8 @@ link = { eu4 = heptadic_pagan ck2 = scythian }
 link = { eu4 = heptadic_pagan_reformed ck2 = scythian_reformed }
 link = { eu4 = zalmoxian_pagan ck2 = zalmoxian ck2 = dacian_pagan }
 link = { eu4 = zalmoxian_pagan_reformed ck2 = zalmoxian_reformed ck2 = dacian_pagan_reformed }
-link = { eu4 = ritualistic_pagan ck2 = ritualistic }
-link = { eu4 = ritualistic_pagan_reformed ck2 = ritualistic_reformed }
+link = { eu4 = ritualistic_pagan ck2 = ritualistic ck2 = roman_pagan }
+link = { eu4 = ritualistic_pagan_reformed ck2 = ritualistic_reformed ck2 = roman_pagan_reformed }
 
 link = { eu4 = kemetism ck2 = egyptian ck2 = egyptian_pagan ck2 = egyptian_pagan_reformed }
 
@@ -64,7 +64,7 @@ link = { eu4 = khurmazta ck2 = khurmazta ck2 = hephtal_religion }
 
 # Christianity
 
-link = { eu4 = catholic ck2 = catholic ck2 = insular ck2 = adoptionist }
+link = { eu4 = catholic ck2 = catholic ck2 = chalcedonian ck2 = insular ck2 = adoptionist }
 link = { eu4 = cathar ck2 = cathar ck2 = marcionism ck2 = donatist ck2 = total_depravity ck2 = free_spirits }
 link = { eu4 = fraticelli ck2 = fraticelli }
 link = { eu4 = waldensian ck2 = waldensian ck2 = pelagianism }
@@ -86,9 +86,9 @@ link = { eu4 = monophysite ck2 = monophysite ck2 = sabellianism ck2 = eutychian 
 link = { eu4 = sunni ck2 = sunni ck2 = mahdiyya ck2 = nabawiyya ck2 = mahdi }
 link = { eu4 = zikri ck2 = zikri }
 link = { eu4 = yazidi ck2 = yazidi ck2 = yarsan }
-link = { eu4 = ibadi ck2 = ibadi ck2 = haruri ck2 = quranism }
+link = { eu4 = ibadi ck2 = ibadi ck2 = haruri ck2 = quranism ck2 = quranist }
 link = { eu4 = kharijite ck2 = kharijite ck2 = abadites ck2 = khawariji }
-link = { eu4 = shiite ck2 = shiite ck2 = waqifi ck2 = zaydi ck2 = ismaili ck2 = islamic ck2 = haruriyyah ck2 = twelver ck2 = zayid ck2 = uwaisi }
+link = { eu4 = shiite ck2 = shiite ck2 = bektashi ck2 = waqifi ck2 = zaydi ck2 = ismaili ck2 = islamic ck2 = haruriyyah ck2 = twelver ck2 = zayid ck2 = uwaisi }
 link = { eu4 = druze ck2 = druze }
 link = { eu4 = hurufi ck2 = hurufi }
 link = { eu4 = qarmatian ck2 = qarmatian ck2 = qadariyya }

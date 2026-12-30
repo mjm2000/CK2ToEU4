@@ -15,6 +15,8 @@ void convertCK2ToEU4(const commonItems::ConverterVersion& converterVersion)
 	const auto modFolder = "output" / theConfiguration.getOutputName();
 	if (theConfiguration.getHistory())
 		helpers::addHistory(modFolder, theConfiguration.getAiEvents());
+	if (theConfiguration.getDividedColonies())
+		helpers::addDividedColonies(modFolder);
 	if (theConfiguration.getTestMod())
 		helpers::testMod(modFolder);
 

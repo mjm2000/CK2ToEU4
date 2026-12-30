@@ -91,7 +91,8 @@ class Configuration: commonItems::parser
 	[[nodiscard]] const auto& getDevelopment() const { return development; }
 	[[nodiscard]] auto getAiEvents() const { return extras.contains("ai_events"); }
 	[[nodiscard]] auto getTestMod() const { return extras.contains("test_mod"); }
-	[[nodiscard]] auto getHistory() const { return extras.size() > (getTestMod() ? 1 : 0); } // anything that history.py should add
+	[[nodiscard]] auto getDividedColonies() const { return extras.contains("divided_colonies"); }
+	[[nodiscard]] auto getHistory() const { return extras.size() > extras.count("test_mod") + extras.count("divided_colonies"); } // anything that history.py should add
 	[[nodiscard]] const auto& getMods() const { return mods; }
 	[[nodiscard]] const auto& getSplitVassals() const { return splitVassals; }
 	[[nodiscard]] const auto& getStartDateOption() const { return startDate; }

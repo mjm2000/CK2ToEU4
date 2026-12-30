@@ -46,6 +46,13 @@ void helpers::addHistory(const std::filesystem::path& modFolder, const bool askC
 		Log(LogLevel::Warning) << "Nothing about your history was added, see above. The mod is complete without it.";
 }
 
+void helpers::addDividedColonies(const std::filesystem::path& modFolder)
+{
+	Log(LogLevel::Info) << "<- Adding Divided Colonies.";
+	if (runScript("scripts/divided_colonies.py", modFolder.string()) == -1)
+		Log(LogLevel::Warning) << "Could not run scripts/divided_colonies.py, is Python 3 installed? The mod is complete, just without Divided Colonies.";
+}
+
 void helpers::testMod(const std::filesystem::path& modFolder)
 {
 	Log(LogLevel::Info) << "-> Testing the mod.";

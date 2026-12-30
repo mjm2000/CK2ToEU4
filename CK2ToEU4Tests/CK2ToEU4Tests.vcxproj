@@ -86,7 +86,9 @@
     <ClCompile Include="CK2WorldTests\Wonders\WondersTests.cpp" />
     <ClCompile Include="CK2WorldTests\Wonders\WonderTests.cpp" />
     <ClCompile Include="ConfigurationTests.cpp" />
+    <ClCompile Include="FlagCopierTests.cpp" />
     <ClCompile Include="HistoryScriptsTests.cpp" />
+    <ClCompile Include="StartScreenTests.cpp" />
     <ClCompile Include="MapperTests\AfricanPassesMapper\AfricanPassesMapperTests.cpp" />
     <ClCompile Include="MapperTests\AfricanPassesMapper\AfricanPassesMappingTests.cpp" />
     <ClCompile Include="MapperTests\CultureMapper\CultureMapperTests.cpp" />
@@ -97,6 +99,7 @@
     <ClCompile Include="MapperTests\IAmHreMapper\IAmHreMapperTests.cpp" />
     <ClCompile Include="MapperTests\MonumentsMapper\MonumentsMapperTests.cpp" />
     <ClCompile Include="MapperTests\MonumentsMapper\MonumentsMappingTests.cpp" />
+    <ClCompile Include="MapperTests\ModOverrideTests\ModOverrideTests.cpp" />
     <ClCompile Include="MapperTests\PersonalityScraper\PersonalityScraperTests.cpp" />
     <ClCompile Include="MapperTests\PrimaryTagMapper\PrimaryTagCultureGroupTests.cpp" />
     <ClCompile Include="MapperTests\PrimaryTagMapper\PrimaryTagCultureTests.cpp" />

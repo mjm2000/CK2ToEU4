@@ -140,7 +140,7 @@ class ModTest:
             for kind, event in tree(read(path)):
                 if kind in ("country_event", "province_event") and isinstance(event, list):
                     name = values(event).get("id")
-                    if name in events and path.is_relative_to(self.mod):
+                    if name in events and path.is_relative_to(self.mod) and not events[name].name.startswith("!"):  # those come first to replace others
                         self.error("two events with the same number", f"{name} in {path.name} and {events[name].name}")
                     events[name] = path
         modifiers = {k for folder in ("event_modifiers", "triggered_modifiers", "static_modifiers") for path in self.files(f"common/{folder}") for k, _ in tree(read(path))}

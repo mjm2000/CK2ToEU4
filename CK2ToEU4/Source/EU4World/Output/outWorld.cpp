@@ -1,13 +1,17 @@
 #include "../../CK2World/Titles/Title.h"
 #include "../../Configuration/Configuration.h"
 #include "../EU4World.h"
+#include "FlagCopier.h"
 #include "Log.h"
 #include "OSCompatibilityLayer.h"
+#include "StartScreen.h"
 #include "outCountry.h"
 #include "outMonument.h"
 #include "outReligion.h"
 #include <filesystem>
 #include <fstream>
+#include <iterator>
+#include <set>
 namespace fs = std::filesystem;
 
 void EU4::World::output(const commonItems::ConverterVersion& converterVersion, const Configuration& theConfiguration, const CK2::World& sourceWorld) const
@@ -100,6 +104,9 @@ void EU4::World::output(const commonItems::ConverterVersion& converterVersion, c
 
 	Log(LogLevel::Info) << "<- Moving Flags";
 	outputFlags(theConfiguration, sourceWorld);
+
+	Log(LogLevel::Info) << "<- Writing Introductions";
+	outputStartScreen(theConfiguration);
 	Log(LogLevel::Progress) << "94 %";
 
 	Log(LogLevel::Info) << "<- Replacing Bookmark";
@@ -167,15 +174,33 @@ void EU4::World::outputBookmark(const Configuration& theConfiguration, date conv
 	}
 }
 
+void EU4::World::outputStartScreen(const Configuration& theConfiguration) const
+{
+	const std::filesystem::path file = "customizable_localization/00_start_screen.txt";
+	std::ifstream input(theConfiguration.getEU4Path() / file, std::ios::binary);
+	if (!input.is_open())
+	{
+		Log(LogLevel::Warning) << "Could not read " << file.string() << " of EU4. Some countries will be introduced with their real history.";
+		return;
+	}
+	std::set<std::string> tags;
+	for (const auto& [tag, country]: countries)
+		if (!country->getTitle().first.empty())
+			tags.insert(tag);
+	std::filesystem::create_directories("output" / theConfiguration.getOutputName() / "customizable_localization");
+	std::ofstream output("output" / theConfiguration.getOutputName() / file, std::ios::binary);
+	output << helpers::introduceCountries(std::string(std::istreambuf_iterator<char>(input), {}), tags);
+}
+
 void EU4::World::outputFlags(const Configuration& theConfiguration, const CK2::World& sourceWorld) const
 {
 	const auto invasion = sourceWorld.isInvasion();
 	// Make a flag source registry
-	std::map<std::filesystem::path, std::set<std::filesystem::path>> sourceFlagSources; // filename/fullpath
+	std::map<std::filesystem::path, std::filesystem::path> sourceFlagSources; // filename/fullpath, where a mod replaces the flags of the game
 
 	auto fileNames = commonItems::GetAllFilesInFolder(theConfiguration.getCK2Path() / "gfx/flags");
 	for (const auto& file: fileNames)
-		sourceFlagSources[file].insert(theConfiguration.getCK2Path() / "gfx/flags" / file);
+		sourceFlagSources[file] = theConfiguration.getCK2Path() / "gfx/flags" / file;
 
 	for (const auto& mod: sourceWorld.getMods())
 	{
@@ -184,7 +209,7 @@ void EU4::World::outputFlags(const Configuration& theConfiguration, const CK2::W
 			Log(LogLevel::Info) << "\t>> Found some flags over in [" << mod.name << "]: " << (mod.path / "gfx/flags").string();
 			fileNames = commonItems::GetAllFilesInFolder(mod.path / "gfx/flags");
 			for (const auto& file: fileNames)
-				sourceFlagSources[file].insert(mod.path / "gfx/flags" / file);
+				sourceFlagSources[file] = mod.path / "gfx/flags" / file;
 		}
 	}
 
@@ -210,26 +235,24 @@ void EU4::World::outputFlags(const Configuration& theConfiguration, const CK2::W
 			continue; // Probably vanilla nation.
 		auto titleName = country.second->getTitle().first;
 		std::filesystem::path fileName;
-		if (sourceFlagSources.contains(titleName + ".tga"))			  // we have some sources for this
-			fileName = *sourceFlagSources[titleName + ".tga"].begin(); // So use the first one.
+		if (sourceFlagSources.contains(titleName + ".tga")) // we have a source for this
+			fileName = sourceFlagSources[titleName + ".tga"];
 		if (fileName.empty() && !country.second->getTitle().second->getBaseTitle().first.empty())
 		{
 			titleName = country.second->getTitle().second->getBaseTitle().first;
-			if (sourceFlagSources.contains(titleName + ".tga")) // we have some sources for base title
-				fileName = *sourceFlagSources[titleName + ".tga"].begin();
+			if (sourceFlagSources.contains(titleName + ".tga")) // we have a source for base title
+				fileName = sourceFlagSources[titleName + ".tga"];
 			if (fileName.empty() && !country.second->getTitle().second->getBaseTitle().second->getBaseTitle().first.empty())
 			{
 				titleName = country.second->getTitle().second->getBaseTitle().second->getBaseTitle().first;
-				if (sourceFlagSources.contains(titleName + ".tga")) // we have some sources for base title base title
-					fileName = *sourceFlagSources[titleName + ".tga"].begin();
+				if (sourceFlagSources.contains(titleName + ".tga")) // we have a source for base title base title
+					fileName = sourceFlagSources[titleName + ".tga"];
 			}
 		}
 		if (fileName.empty())
 			Log(LogLevel::Warning) << "failed to locate flag for " << country.first << ": " << country.second->getTitle().first;
 		else
-			std::filesystem::copy_file(fileName,
-				 "output" / theConfiguration.getOutputName() / "gfx/flags" / (country.first + ".tga"),
-				 std::filesystem::copy_options::overwrite_existing);
+			helpers::copyFlag(fileName, "output" / theConfiguration.getOutputName() / "gfx/flags" / (country.first + ".tga"));
 	}
 	if (invasion)
 		std::filesystem::copy_file("configurables/sunset/gfx/flags/SDM.tga",

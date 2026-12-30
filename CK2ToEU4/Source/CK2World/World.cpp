@@ -1,5 +1,6 @@
 #include "World.h"
 #include "../Configuration/Configuration.h"
+#include "../Mappers/ModOverride/ModOverride.h"
 #include "Characters/Character.h"
 #include "CommonFunctions.h"
 #include "CommonRegexes.h"
@@ -49,20 +50,7 @@ CK2::World::World(const Configuration& theConfiguration, const commonItems::Conv
 
 	// We must load initializers before the savegame.
 	// Do we have an override mod?
-	std::string overrideModPath;
-	bool foundCleanSlate = false;
-	bool foundTianxia = false;
-	for (const auto& mod: mods)
-	{
-		if (mod.name == "CleanSlate")
-			foundCleanSlate = true;
-		if (mod.name == "Tianxia: Silk Road Expansion" || mod.name == "Tianxia")
-			foundTianxia = true;
-	}
-	if (foundCleanSlate && !foundTianxia)
-		overrideModPath = "CleanSlate";
-	else if (foundTianxia)
-		overrideModPath = "Tianxia";
+	const auto overrideModPath = mappers::findModOverride(mods);
 	if (!overrideModPath.empty())
 		Log(LogLevel::Info) << "Running major mod override: " << overrideModPath;
 	reformedReligionMapper.initReformedReligionMapper(overrideModPath);
