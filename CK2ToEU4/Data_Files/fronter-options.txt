@@ -246,6 +246,130 @@ option = { #Historic (eurocentric) vs. Dynamic Insitutions/idea selection
 	}
 }
 option = {
+	name = ai_events
+	displayName = AIEVENTS
+	tooltip = AIEVENTSTIP
+	radioSelector = {
+		radioOption = {
+			name = no
+			displayName = AIEVENTS1
+			tooltip = AIEVENTS1TIP
+			default = true
+		}
+		radioOption = {
+			name = yes
+			displayName = AIEVENTS2
+			tooltip = AIEVENTS2TIP
+			default = false
+		}
+	}
+}
+option = {
+	name = ai_prompt
+	displayName = AIPROMPT
+	tooltip = AIPROMPTTIP
+	textSelector = {
+		value = ""
+		editable = true
+		tooltip = AIPROMPTTIP2
+	}
+}
+option = {
+	name = old_realms
+	displayName = OLDREALMS
+	tooltip = OLDREALMSTIP
+	radioSelector = {
+		radioOption = {
+			name = no
+			displayName = OLDREALMS1
+			tooltip = OLDREALMS1TIP
+			default = true
+		}
+		radioOption = {
+			name = yes
+			displayName = OLDREALMS2
+			tooltip = OLDREALMS2TIP
+			default = false
+		}
+	}
+}
+option = {
+	name = great_rivalry
+	displayName = GREATRIVALRY
+	tooltip = GREATRIVALRYTIP
+	radioSelector = {
+		radioOption = {
+			name = no
+			displayName = GREATRIVALRY1
+			tooltip = GREATRIVALRY1TIP
+			default = true
+		}
+		radioOption = {
+			name = yes
+			displayName = GREATRIVALRY2
+			tooltip = GREATRIVALRY2TIP
+			default = false
+		}
+	}
+}
+option = {
+	name = history_missions
+	displayName = HISTMISSIONS
+	tooltip = HISTMISSIONSTIP
+	radioSelector = {
+		radioOption = {
+			name = no
+			displayName = HISTMISSIONS1
+			tooltip = HISTMISSIONS1TIP
+			default = true
+		}
+		radioOption = {
+			name = yes
+			displayName = HISTMISSIONS2
+			tooltip = HISTMISSIONS2TIP
+			default = false
+		}
+	}
+}
+option = {
+	name = history_decisions
+	displayName = HISTDECISIONS
+	tooltip = HISTDECISIONSTIP
+	radioSelector = {
+		radioOption = {
+			name = no
+			displayName = HISTDECISIONS1
+			tooltip = HISTDECISIONS1TIP
+			default = true
+		}
+		radioOption = {
+			name = yes
+			displayName = HISTDECISIONS2
+			tooltip = HISTDECISIONS2TIP
+			default = false
+		}
+	}
+}
+option = {
+	name = test_mod
+	displayName = TESTMOD
+	tooltip = TESTMODTIP
+	radioSelector = {
+		radioOption = {
+			name = no
+			displayName = TESTMOD1
+			tooltip = TESTMOD1TIP
+			default = true
+		}
+		radioOption = {
+			name = yes
+			displayName = TESTMOD2
+			tooltip = TESTMOD2TIP
+			default = false
+		}
+	}
+}
+option = {
 	name = output_name
 	displayName = MODNAME
 	tooltip = MODNAMETIP

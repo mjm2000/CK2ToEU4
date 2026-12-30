@@ -48,6 +48,8 @@
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\EU4World.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outAgreement.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outCountry.cpp" />
+    <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\HistoryScripts.cpp" />
+    <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outHistoryDigest.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outModFile.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outMonument.cpp" />
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outProvince.cpp" />
@@ -136,6 +138,7 @@
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\EU4World.h" />
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\outAgreement.h" />
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\outCountry.h" />
+    <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\HistoryScripts.h" />
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\outModFile.h" />
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\outMonument.h" />
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\outProvince.h" />

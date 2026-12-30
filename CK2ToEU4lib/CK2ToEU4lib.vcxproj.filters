@@ -234,6 +234,12 @@
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outCountry.cpp">
       <Filter>EU4World\Output</Filter>
     </ClCompile>
+    <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\HistoryScripts.cpp">
+      <Filter>EU4World\Output</Filter>
+    </ClCompile>
+    <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outHistoryDigest.cpp">
+      <Filter>EU4World\Output</Filter>
+    </ClCompile>
     <ClCompile Include="..\CK2ToEU4\Source\EU4World\Output\outModFile.cpp">
       <Filter>EU4World\Output</Filter>
     </ClCompile>
@@ -498,6 +504,9 @@
       <Filter>EU4World\Output</Filter>
     </ClInclude>
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\outCountry.h">
+      <Filter>EU4World\Output</Filter>
+    </ClInclude>
+    <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\HistoryScripts.h">
       <Filter>EU4World\Output</Filter>
     </ClInclude>
     <ClInclude Include="..\CK2ToEU4\Source\EU4World\Output\outModFile.h">

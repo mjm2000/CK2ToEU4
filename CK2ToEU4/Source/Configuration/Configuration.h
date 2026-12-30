@@ -3,6 +3,8 @@
 #include "ConverterVersion.h"
 #include "ModLoader/ModLoader.h"
 #include "Parser.h"
+#include <set>
+#include <string>
 
 class Configuration: commonItems::parser
 {
@@ -87,6 +89,9 @@ class Configuration: commonItems::parser
 	[[nodiscard]] const auto& getSunset() const { return sunset; }
 	[[nodiscard]] const auto& getDynamicInstitutions() const { return dynamicInstitutions; }
 	[[nodiscard]] const auto& getDevelopment() const { return development; }
+	[[nodiscard]] auto getAiEvents() const { return extras.contains("ai_events"); }
+	[[nodiscard]] auto getTestMod() const { return extras.contains("test_mod"); }
+	[[nodiscard]] auto getHistory() const { return extras.size() > (getTestMod() ? 1 : 0); } // anything that history.py should add
 	[[nodiscard]] const auto& getMods() const { return mods; }
 	[[nodiscard]] const auto& getSplitVassals() const { return splitVassals; }
 	[[nodiscard]] const auto& getStartDateOption() const { return startDate; }
@@ -118,6 +123,7 @@ class Configuration: commonItems::parser
 	SPLITVASSALS splitVassals = SPLITVASSALS::YES;
 
 	Mods mods;
+	std::set<std::string> extras; // the yes/no options for what the scripts add that are on
 };
 
 #endif // CONFIGURATION_H

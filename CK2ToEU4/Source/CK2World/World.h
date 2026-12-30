@@ -37,6 +37,8 @@ class World: commonItems::parser
 	[[nodiscard]] const auto& getProvinceTitleMapper() const { return provinceTitleMapper; }
 	[[nodiscard]] const auto& getIndepTitles() const { return independentTitles; }
 	[[nodiscard]] const auto& getConversionDate() const { return endDate; }
+	[[nodiscard]] const auto& getTitles() const { return titles.getTitles(); }
+	[[nodiscard]] const auto& getDynasties() const { return dynasties.getDynasties(); }
 	[[nodiscard]] const auto& getOffmaps() const { return offmaps; }
 	[[nodiscard]] const auto& getCharacters() const { return characters; }
 	[[nodiscard]] const auto& getDiplomacy() const { return diplomacy; }

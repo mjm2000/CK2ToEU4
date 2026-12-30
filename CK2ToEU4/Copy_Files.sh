@@ -26,6 +26,10 @@ cp ../Fronter/Fronter/Resources/*.yml ../Release-Linux/Configuration/
 rm -rf ../Release-Linux/CK2ToEU4/configurables
 cp -r Data_Files/configurables ../Release-Linux/CK2ToEU4/
 
+# Copy scripts
+rm -rf ../Release-Linux/CK2ToEU4/scripts
+cp -r Data_Files/scripts ../Release-Linux/CK2ToEU4/
+
 # Copy blankmod
 rm -rf ../Release-Linux/CK2ToEU4/blankMod
 cp -r Data_Files/blankMod ../Release-Linux/CK2ToEU4/

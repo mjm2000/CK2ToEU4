@@ -2,6 +2,7 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="ConfigurationTests.cpp" />
+    <ClCompile Include="HistoryScriptsTests.cpp" />
     <ClCompile Include="MapperTests\WonderTypesMapper\WonderTypesMapperTests.cpp">
       <Filter>MapperTests\WonderTypesMapperTests</Filter>
     </ClCompile>

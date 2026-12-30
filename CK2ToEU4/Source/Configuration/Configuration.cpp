@@ -1,4 +1,5 @@
 #include "Configuration.h"
+#include "../EU4World/Output/HistoryScripts.h"
 #include "CommonFunctions.h"
 #include "CommonRegexes.h"
 #include "GameVersion.h"
@@ -10,6 +11,7 @@
 Configuration::Configuration(const commonItems::ConverterVersion& converterVersion)
 {
 	Log(LogLevel::Info) << "Reading configuration file";
+	helpers::tamePromptInFile("configuration.txt");
 	registerKeys();
 	parseFile("configuration.txt");
 	clearRegisteredKeywords();
@@ -111,6 +113,15 @@ void Configuration::registerKeys()
 		development = DEVELOPMENT(std::stoi(developmentString.getString()));
 		Log(LogLevel::Info) << "Development set to: " << developmentString.getString();
 	});
+	for (const std::string option: {"ai_events", "old_realms", "great_rivalry", "history_missions", "history_decisions", "test_mod"})
+		registerKeyword(option, [this, option](const std::string& unused, std::istream& theStream) {
+			const commonItems::singleString optionString(theStream);
+			if (optionString.getString() == "yes")
+				extras.insert(option);
+			else
+				extras.erase(option);
+			Log(LogLevel::Info) << option << " set to: " << optionString.getString();
+		});
 	registerKeyword("selectedMods", [this](const std::string& unused, std::istream& theStream) {
 		for (const auto& path: commonItems::getStrings(theStream))
 			mods.emplace_back(Mod("", std::filesystem::u8path(path)));

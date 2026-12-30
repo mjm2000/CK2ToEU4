@@ -18,6 +18,8 @@ rem Create Configurables
 del "..\Release\CK2ToEU4\configurables" /Q
 rmdir "..\Release\CK2ToEU4\configurables" /S /Q
 xcopy "Data_Files\configurables" "..\Release\CK2ToEU4\configurables" /Y /E /I
+rmdir "..\Release\CK2ToEU4\scripts" /S /Q
+xcopy "Data_Files\scripts" "..\Release\CK2ToEU4\scripts" /Y /E /I
 
 rem Create Blank Mod
 del "..\Release\CK2ToEU4\blankMod" /Q

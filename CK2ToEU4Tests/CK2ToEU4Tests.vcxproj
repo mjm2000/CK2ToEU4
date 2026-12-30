@@ -86,6 +86,7 @@
     <ClCompile Include="CK2WorldTests\Wonders\WondersTests.cpp" />
     <ClCompile Include="CK2WorldTests\Wonders\WonderTests.cpp" />
     <ClCompile Include="ConfigurationTests.cpp" />
+    <ClCompile Include="HistoryScriptsTests.cpp" />
     <ClCompile Include="MapperTests\AfricanPassesMapper\AfricanPassesMapperTests.cpp" />
     <ClCompile Include="MapperTests\AfricanPassesMapper\AfricanPassesMappingTests.cpp" />
     <ClCompile Include="MapperTests\CultureMapper\CultureMapperTests.cpp" />

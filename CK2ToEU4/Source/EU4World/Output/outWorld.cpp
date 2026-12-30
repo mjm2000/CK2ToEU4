@@ -106,6 +106,9 @@ void EU4::World::output(const commonItems::ConverterVersion& converterVersion, c
 	outputBookmark(theConfiguration, conversionDate);
 	Log(LogLevel::Progress) << "95 %";
 
+	Log(LogLevel::Info) << "<- Writing History Digest";
+	outputHistoryDigest(theConfiguration, sourceWorld);
+
 	Log(LogLevel::Info) << "<- Writing Any Pagan Reformations";
 	outputReformedReligions(theConfiguration, sourceWorld.wasNoReformation(), sourceWorld.getUnreligionReforms(), sourceWorld.getReligionReforms());
 	Log(LogLevel::Progress) << "96 %";

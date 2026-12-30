@@ -58,6 +58,7 @@ class World
 	void verifyReligionsAndCultures();
 	void linkProvincesToCountries();
 	void outputFlags(const Configuration& theConfiguration, const CK2::World& sourceWorld) const;
+	void outputHistoryDigest(const Configuration& theConfiguration, const CK2::World& sourceWorld) const;
 	void outputBookmark(const Configuration& theConfiguration, date conversionDate) const;
 	void distributeHRESubtitles(const Configuration& theConfiguration);
 	void outputEmperor(const Configuration& theConfiguration, date conversionDate) const;
