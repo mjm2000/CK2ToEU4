@@ -5,6 +5,7 @@
     <ClCompile Include="FlagCopierTests.cpp" />
     <ClCompile Include="HistoryScriptsTests.cpp" />
     <ClCompile Include="StartScreenTests.cpp" />
+    <ClCompile Include="ProvinceDetailsTests.cpp" />
     <ClCompile Include="MapperTests\WonderTypesMapper\WonderTypesMapperTests.cpp">
       <Filter>MapperTests\WonderTypesMapperTests</Filter>
     </ClCompile>

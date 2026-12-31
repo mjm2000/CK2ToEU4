@@ -162,6 +162,50 @@ wonder_wall = {
 		garrison_size  = { 0 0 0.15 0.25 }
 	}
 }
+
+# CK2Plus
+wonder_danevirke = {
+	properties = {
+		can_be_moved = no
+	}
+	area_modifiers = {
+		local_defensiveness = { 0 0.15 0.2 0.25 }
+	}
+	province_modifiers = {
+		garrison_size  = { 0 0 0.15 0.25 }
+	}
+}
+wonder_hadrians_wall = {
+	properties = {
+		can_be_moved = no
+	}
+	area_modifiers = {
+		local_defensiveness = { 0 0.15 0.2 0.25 }
+	}
+	province_modifiers = {
+		garrison_size  = { 0 0 0.15 0.25 }
+	}
+}
+wonder_luxor_temple = {
+	properties = {
+		can_be_moved = no
+	}
+	country_modifiers = {
+		prestige = { 0.1 0.5 1 1 }
+	}
+}
+wonder_third_temple = {
+	properties = {
+		can_be_moved = no
+	}
+	build_trigger = {
+		religious_groups = { jewish_group }
+	}
+	country_modifiers = {
+		prestige = { 0.1 0.5 1 1 }
+	}
+}
+
 wonder_harbor = {
 	properties = {
 		can_be_moved = no

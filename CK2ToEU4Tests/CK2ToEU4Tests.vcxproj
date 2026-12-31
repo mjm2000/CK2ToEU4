@@ -89,6 +89,7 @@
     <ClCompile Include="FlagCopierTests.cpp" />
     <ClCompile Include="HistoryScriptsTests.cpp" />
     <ClCompile Include="StartScreenTests.cpp" />
+    <ClCompile Include="ProvinceDetailsTests.cpp" />
     <ClCompile Include="MapperTests\AfricanPassesMapper\AfricanPassesMapperTests.cpp" />
     <ClCompile Include="MapperTests\AfricanPassesMapper\AfricanPassesMappingTests.cpp" />
     <ClCompile Include="MapperTests\CultureMapper\CultureMapperTests.cpp" />

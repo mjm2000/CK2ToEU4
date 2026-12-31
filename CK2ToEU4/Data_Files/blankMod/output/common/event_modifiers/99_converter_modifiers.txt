@@ -156,3 +156,25 @@ wonder_underground_city_petra = {
 	local_hostile_attrition = 2
 	local_core_creation = 1
 }
+
+# CK2Plus
+wonder_danevirke = {
+	province_trade_power_value = 0.5
+	local_hostile_attrition = 2
+	local_defensiveness = 0.5
+	caravan_power = 0.2
+}
+wonder_hadrians_wall = {
+	province_trade_power_value = 0.5
+	local_hostile_attrition = 2
+	local_defensiveness = 0.5
+	caravan_power = 0.2
+}
+wonder_luxor_temple = {
+	local_tax_modifier = 1
+	religious_unity = 0.15
+}
+wonder_third_temple = {
+	local_tax_modifier = 1
+	legitimacy = 1
+}

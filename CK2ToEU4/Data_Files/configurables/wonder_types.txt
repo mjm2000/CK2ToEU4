@@ -51,3 +51,9 @@ link = { type = wonder_mausoleum upgrade = generic_misc_upgrade name = "Mausoleu
 link = { type = wonder_pyramid upgrade = generic_misc_upgrade name = "Pyramids of $PROVINCE$" builder_name = "Pyramids of $BUILDER$" }
 link = { type = wonder_pagan_stones upgrade = generic_misc_upgrade name = "Standing Stones at $PROVINCE$" }
 link = { type = wonder_aztec_pyramid upgrade = generic_misc_upgrade name = "$PROVINCE$ Altar" }
+
+# CK2Plus
+link = { type = wonder_danevirke upgrade = generic_fortification_upgrade name = "Danevirke" }
+link = { type = wonder_hadrians_wall upgrade = generic_fortification_upgrade name = "Hadrian's Wall" }
+link = { type = wonder_luxor_temple upgrade = generic_religious_upgrade name = "Luxor Temple" }
+link = { type = wonder_third_temple upgrade = generic_religious_upgrade name = "Third Temple" }

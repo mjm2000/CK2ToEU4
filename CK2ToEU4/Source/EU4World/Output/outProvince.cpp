@@ -91,7 +91,7 @@ std::ostream& EU4::operator<<(std::ostream& output, const Province& province)
 		output << "unrest = " << province.details.unrest << "\n";
 	if (province.details.nationalism)
 		output << "add_nationalism = " << province.details.nationalism << "\n";
-	if (!province.details.datedInfo.empty() && !province.getSourceProvince())
-		output << province.details.datedInfo;
+	if (!province.details.tribalOwner.empty() && province.details.owner.empty() && !province.getSourceProvince())
+		output << "tribal_owner = " << province.details.tribalOwner << "\n";
 	return output;
 }

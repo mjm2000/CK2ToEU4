@@ -412,12 +412,16 @@ void EU4::Country::setLocalizations(const mappers::LocBlock& newBlock)
 bool EU4::Country::verifyCapital(const mappers::ProvinceMapper& provinceMapper)
 {
 	// We have set a provisionary capital earlier, but now we can check if it's valid.
-	if (title.first.empty())
-		return false;
 	if (provinces.empty())
 		return false;
 	if (details.capital && provinces.count(details.capital))
 		return false;
+	if (title.first.empty())
+	{
+		// A vanilla country which lost its capital to someone from CK2, but still holds other land.
+		details.capital = provinces.begin()->first;
+		return true;
+	}
 
 	const auto& actualHolder = title.second->getHolder().second;
 	const auto& capitalMatch = provinceMapper.getEU4ProvinceNumbers(actualHolder->getCapitalProvince().first);

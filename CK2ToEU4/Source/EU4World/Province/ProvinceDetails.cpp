@@ -174,15 +174,21 @@ void EU4::ProvinceDetails::registerKeys()
 		const commonItems::singleString effectStr(theStream);
 		vaisyasBurghers = effectStr.getString() == "yes";
 	});
-	// These two hard overrides are necessary for Palembang and similar countries outside CK scope that are assigned ownership in a 1444 history block instead
-	// directly. Without us replicating the 1441/1444 block they'd remain uncolonized in any conversion.
+	// Palembang and similar countries outside CK scope, as well as land of the native tribes, are assigned in a 1441/1444 history block instead of
+	// directly. We take what the block says as if it were written at the top level, otherwise they'd remain uncolonized in any conversion.
+	registerKeyword("tribal_owner", [this](const std::string& unused, std::istream& theStream) {
+		const commonItems::singleString ownerStr(theStream);
+		tribalOwner = ownerStr.getString();
+	});
+	registerKeyword("remove_core", [this](const std::string& unused, std::istream& theStream) {
+		const commonItems::singleString coreStr(theStream);
+		cores.erase(coreStr.getString());
+	});
 	registerKeyword("1441.1.1", [this](const std::string& unused, std::istream& theStream) {
-		const commonItems::singleString effectStr(theStream);
-		datedInfo = effectStr.getString();
+		parseStream(theStream);
 	});
 	registerKeyword("1444.1.1", [this](const std::string& unused, std::istream& theStream) {
-		const commonItems::singleString effectStr(theStream);
-		datedInfo = effectStr.getString();
+		parseStream(theStream);
 	});
 	registerRegex(R"(\d+.\d+.\d+)", commonItems::ignoreItem);
 	registerRegex(commonItems::catchallRegex, commonItems::ignoreItem);
