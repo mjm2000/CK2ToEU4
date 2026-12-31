@@ -102,3 +102,14 @@ TEST(Mappers_MonumentsMappingTests, doesItGetBuilderReligion)
 
 	EXPECT_TRUE(theMapper.isOfBuilderReligion());
 }
+
+
+TEST(Mappers_MonumentsMappingTests, religiousGroupIsNamedInItsTrigger)
+{
+	std::stringstream input;
+	input << "build_trigger = { religious_groups = { eastern } }";
+
+	const mappers::MonumentsMapping theMapper(input);
+
+	EXPECT_NE(std::string::npos, theMapper.getBuildTrigger().find("province_is_or_accepts_religion_group = { religion_group = eastern }"));
+}

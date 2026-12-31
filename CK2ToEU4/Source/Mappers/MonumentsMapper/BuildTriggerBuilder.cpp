@@ -15,7 +15,7 @@ void mappers::BuildTriggerBuilder::registerKeys()
 	registerKeyword("religious_groups", [this](std::istream& theStream) {
 		const auto& groups = commonItems::getStrings(theStream);
 		for (auto& group: groups)
-			buildTrigger += "AND = {\n\t\t\t\treligion_group = " + group + "\n\t\t\t\tprovince_is_or_accepts_religion_group = yes\n\t\t\t}\n\t\t";
+			buildTrigger += "AND = {\n\t\t\t\treligion_group = " + group + "\n\t\t\t\tprovince_is_or_accepts_religion_group = { religion_group = " + group + " }\n\t\t\t}\n\t\t";
 	});
 	registerKeyword("cultural_groups", [this](std::istream& theStream) {
 		const auto& groups = commonItems::getStrings(theStream);

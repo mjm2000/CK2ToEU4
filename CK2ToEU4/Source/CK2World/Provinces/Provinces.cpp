@@ -183,12 +183,9 @@ void CK2::Provinces::buildMonument(const mappers::MonumentsMapper& monumentsMapp
 		if (!monumentsMapping.getBuildTrigger().empty())
 		{
 			wonder->setBuildTrigger(monumentsMapping.getBuildTrigger());
-			if (monumentsMapping.isOfBuilderCulture())
-				wonder->setBuildTrigger(
-					 wonder->getBuildTrigger() + "AND = {\n\t\t\t\tculture = " + wonder->getBuilderCulture() + "\n\t\t\t\thas_owner_culture = yes\n\t\t\t}\n\t\t");
-			if (monumentsMapping.isOfBuilderReligion())
-				wonder->setBuildTrigger(wonder->getBuildTrigger() + "AND = {\n\t\t\t\treligion = " + wonder->getBuilderReligion() +
-												"\n\t\t\t\thas_owner_religion = yes\n\t\t\t}\n\t\t");
+			// Those two need EU4 names, so they are added once we know them.
+			wonder->setForBuilderCulture(monumentsMapping.isOfBuilderCulture());
+			wonder->setForBuilderReligion(monumentsMapping.isOfBuilderReligion());
 		}
 
 		for (const auto& mod: monumentsMapping.getProvinceModifiers())

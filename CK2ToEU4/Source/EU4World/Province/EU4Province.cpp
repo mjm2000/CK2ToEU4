@@ -128,6 +128,14 @@ void EU4::Province::initializeFromCK2(std::shared_ptr<CK2::Province> origProvinc
 	if (srcProvince->getMonument() && srcProvince->getMonument()->second && !srcProvince->getMonument()->second->isSpent()) // For Leviathan DLC owners
 	{
 		hasMonument = true;
+		const auto& monument = srcProvince->getMonument()->second;
+		const auto builderReligion = religionMapper.getEu4ReligionForCk2Religion(monument->getBuilderReligion()).value_or("");
+		const auto builderCulture =
+			 monument->getBuilderCulture().empty()
+				  ? ""
+				  : cultureMapper.cultureMatch(monument->getBuilderCulture(), builderReligion.empty() ? details.religion : builderReligion, provID, tagCountry.first)
+						  .value_or("");
+		monument->restrictToBuilder(builderCulture, builderReligion);
 		srcProvince->getMonument()->second->setSpent(); // We must spend it to avoid mapping it into multiple eu4 provinces.
 	}
 

@@ -126,3 +126,12 @@ void CK2::Wonder::setTrueDate(int binDate)
 
 	trueDate = std::to_string(binDate) + "." + std::to_string(month) + "." + std::to_string(days);
 }
+
+void CK2::Wonder::restrictToBuilder(const std::string& eu4Culture, const std::string& eu4Religion)
+{
+	// Without a known builder there is nobody to restrict it to.
+	if (forBuilderCulture && !eu4Culture.empty())
+		buildTrigger += "AND = {\n\t\t\t\tculture = " + eu4Culture + "\n\t\t\t\thas_owner_culture = yes\n\t\t\t}\n\t\t";
+	if (forBuilderReligion && !eu4Religion.empty())
+		buildTrigger += "AND = {\n\t\t\t\treligion = " + eu4Religion + "\n\t\t\t\thas_owner_religion = yes\n\t\t\t}\n\t\t";
+}

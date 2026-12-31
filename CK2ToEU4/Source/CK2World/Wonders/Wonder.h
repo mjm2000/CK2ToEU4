@@ -42,6 +42,9 @@ class Wonder: commonItems::parser
 	void setCanBeMoved(const std::string& can) { canBeMoved = can; }
 	void setBuilderCulture(const std::string& culture) { builderCulture = culture; }
 	void setBuilderReligion(const std::string& religion) { builderReligion = religion; }
+	void setForBuilderCulture(bool value) { forBuilderCulture = value; }
+	void setForBuilderReligion(bool value) { forBuilderReligion = value; }
+	void restrictToBuilder(const std::string& eu4Culture, const std::string& eu4Religion);
 	void setBuildTrigger(const std::string& trigger) { buildTrigger = trigger; }
 	void addProvinceModifier(const std::pair<std::string, std::vector<double>>& mod) { provinceModifiers.emplace(mod); }
 	void addAreaModifier(const std::pair<std::string, std::vector<double>>& mod) { areaModifiers.emplace(mod); }
@@ -60,6 +63,8 @@ class Wonder: commonItems::parser
 	bool base = false;
 	bool active = false;
 	bool spent = false;
+	bool forBuilderCulture = false;
+	bool forBuilderReligion = false;
 	std::string type;
 	std::string name;
 	std::string desc;

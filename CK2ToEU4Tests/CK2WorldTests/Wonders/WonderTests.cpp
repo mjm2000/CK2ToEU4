@@ -165,3 +165,33 @@ TEST(CK2World_WonderTests, TransferrableCanBeSetForStageThreeAndActive)
 
 	ASSERT_TRUE(wonder.isTransferrable());
 }
+
+
+TEST(CK2World_WonderTests, builderRestrictionsUseTheGivenNames)
+{
+	CK2::Wonder wonder;
+	wonder.setForBuilderCulture(true);
+	wonder.setForBuilderReligion(true);
+	wonder.restrictToBuilder("tibetan", "vajrayana");
+
+	EXPECT_NE(std::string::npos, wonder.getBuildTrigger().find("culture = tibetan\n"));
+	EXPECT_NE(std::string::npos, wonder.getBuildTrigger().find("religion = vajrayana\n"));
+}
+
+TEST(CK2World_WonderTests, unknownBuilderDoesNotRestrict)
+{
+	CK2::Wonder wonder;
+	wonder.setForBuilderCulture(true);
+	wonder.setForBuilderReligion(true);
+	wonder.restrictToBuilder("", "");
+
+	EXPECT_TRUE(wonder.getBuildTrigger().empty());
+}
+
+TEST(CK2World_WonderTests, unrestrictedWonderStaysUnrestricted)
+{
+	CK2::Wonder wonder;
+	wonder.restrictToBuilder("tibetan", "vajrayana");
+
+	EXPECT_TRUE(wonder.getBuildTrigger().empty());
+}

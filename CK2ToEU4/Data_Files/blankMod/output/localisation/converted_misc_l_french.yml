@@ -76,3 +76,5 @@
  desc_wonder_luxor_temple:0 "Un grand temple de l'Égypte ancienne sur la rive est du Nil."
  wonder_third_temple:0 "Troisième Temple"
  desc_wonder_third_temple:0 "Le temple juif, rebâti à Jérusalem."
+ province_is_or_accepts_jewish_group_tt:0 "La foi de la province de §Y[Root.GetName]§! appartient à la famille religieuse §Yjuive§!, tout comme la religion officielle ou secondaire de son propriétaire."
+ province_is_or_accepts_eastern_tt:0 "La foi de la province de §Y[Root.GetName]§! appartient à la famille religieuse §Yorientale§!, tout comme la religion officielle ou secondaire de son propriétaire."

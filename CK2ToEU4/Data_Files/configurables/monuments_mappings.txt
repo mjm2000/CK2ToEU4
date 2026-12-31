@@ -96,7 +96,7 @@ wonder_temple_buddhist = {
 		can_be_moved = no
 	}
 	build_trigger = {
-		religious_groups = { pagan }
+		religious_groups = { eastern }
 	}
 	country_modifiers = {
 		prestige = { 0.1 0.5 1 1 }

@@ -76,3 +76,5 @@
  desc_wonder_luxor_temple:0 "A great temple of ancient Egypt on the east bank of the Nile."
  wonder_third_temple:0 "Third Temple"
  desc_wonder_third_temple:0 "The Jewish temple, built anew in Jerusalem."
+ province_is_or_accepts_jewish_group_tt:0 "The Religion of §Y[Root.GetName]§! is §YJewish§! and is either the State or the Syncretic Religion of the owner."
+ province_is_or_accepts_eastern_tt:0 "The Religion of §Y[Root.GetName]§! is §YEastern§! and is either the State or the Syncretic Religion of the owner."
