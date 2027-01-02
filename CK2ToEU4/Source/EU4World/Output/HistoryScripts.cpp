@@ -53,6 +53,12 @@ void helpers::addDividedColonies(const std::filesystem::path& modFolder)
 		Log(LogLevel::Warning) << "Could not run scripts/divided_colonies.py, is Python 3 installed? The mod is complete, just without Divided Colonies.";
 }
 
+void helpers::addAtlanticColonists(const std::filesystem::path& modFolder)
+{
+	if (runScript("scripts/atlantic_colonists.py", modFolder.string()) == -1)
+		Log(LogLevel::Warning) << "Could not run scripts/atlantic_colonists.py, is Python 3 installed? The mod is complete, but few countries will look for colonies.";
+}
+
 void helpers::testMod(const std::filesystem::path& modFolder)
 {
 	Log(LogLevel::Info) << "-> Testing the mod.";

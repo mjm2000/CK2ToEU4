@@ -370,6 +370,25 @@ option = {
 	}
 }
 option = {
+	name = atlantic_colonists
+	displayName = ATLCOL
+	tooltip = ATLCOLTIP
+	radioSelector = {
+		radioOption = {
+			name = no
+			displayName = ATLCOL1
+			tooltip = ATLCOL1TIP
+			default = false
+		}
+		radioOption = {
+			name = yes
+			displayName = ATLCOL2
+			tooltip = ATLCOL2TIP
+			default = true
+		}
+	}
+}
+option = {
 	name = test_mod
 	displayName = TESTMOD
 	tooltip = TESTMODTIP

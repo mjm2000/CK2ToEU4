@@ -24,11 +24,12 @@ TEST(CK2ToEU4_HistoryScriptsTests, testingAloneAddsNoHistory)
 
 TEST(CK2ToEU4_HistoryScriptsTests, dividedColoniesAddsNoHistory)
 {
-	std::stringstream input("divided_colonies = \"yes\"\ntest_mod = \"yes\"");
+	std::stringstream input("divided_colonies = \"yes\"\natlantic_colonists = \"yes\"\ntest_mod = \"yes\"");
 	const Configuration testConfiguration(input);
 
 	EXPECT_FALSE(testConfiguration.getHistory());
 	EXPECT_TRUE(testConfiguration.getDividedColonies());
+	EXPECT_TRUE(testConfiguration.getAtlanticColonists());
 }
 
 TEST(CK2ToEU4_HistoryScriptsTests, anyExtraAddsHistory)

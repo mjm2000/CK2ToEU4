@@ -85,7 +85,10 @@ Q: What are the old realms and the great rivalry?
 A: Two storylines of linked events. In the first, conquered realms inside of up to 6 large countries ask for their freedom; they can be won over, put down or let go. In the second, two strong old enemies quarrel over the land between them, which can end in a peace, a humiliation or a war. Who takes part comes from your campaign. They need Python 3 but no Claude.
 
 Q: How do I play with Divided Colonies?
-A: Subscribe to it, or put its files in a folder DividedColonies next to the converter, and choose that option. The converted mod then holds both, so turn on only the converted mod in EU4. Your history always wins over that of Divided Colonies. A few of its countries get other tags, because the converter uses those already; the log lists them. For a mod that is already converted: python3 scripts/divided_colonies.py output/NAME
+A: Choose that option. The converter then downloads its newest version from GitHub and says in its log which one it took. Without a connection it takes the last download, or else the newest copy among your EU4 mods. To stay with one version, put its files in a folder DividedColonies next to the converter. The nations of Breton, Norman, Occitan, Galician, Moorish, Celtic, German and other colonies come along when such a people lives on the Atlantic in your save. The converted mod then holds both, so turn on only the converted mod in EU4. Your history always wins over that of Divided Colonies. A few of its countries get other tags, because the converter uses those already; the log lists them. For a mod that is already converted: python3 scripts/divided_colonies.py output/NAME
+
+Q: Why does nobody colonize America, or why does everyone?
+A: The computer players of EU4 explore by their tags. With the option for the Atlantic coast, which is on by default, every free European country with a harbour there is likely to take exploration ideas.
 
 Q: Can I convert Crusader Kings II Plus?
 A: Yes, both CK2Plus with CleanSlate and the all-in-one version. Turn the mods on in the converter's window.

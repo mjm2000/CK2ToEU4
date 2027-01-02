@@ -17,6 +17,8 @@ void convertCK2ToEU4(const commonItems::ConverterVersion& converterVersion)
 		helpers::addHistory(modFolder, theConfiguration.getAiEvents());
 	if (theConfiguration.getDividedColonies())
 		helpers::addDividedColonies(modFolder);
+	if (theConfiguration.getAtlanticColonists())
+		helpers::addAtlanticColonists(modFolder);
 	if (theConfiguration.getTestMod())
 		helpers::testMod(modFolder);
 

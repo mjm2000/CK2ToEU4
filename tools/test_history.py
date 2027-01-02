@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Tests the scripts that history.py is made of. python3 tools/test_history.py"""
-import collections, copy, struct, sys, tempfile, unittest
+import collections, copy, io, json, re, struct, sys, tempfile, unittest, zipfile
 from pathlib import Path
+from unittest import mock
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "CK2ToEU4/Data_Files/scripts"))
-import chapters, divided_colonies, events, shared
+import atlantic_colonists, chapters, divided_colonies, events, shared
 from events import EU4Events as Events
 
 
@@ -179,7 +180,46 @@ class DividedColoniesTests(unittest.TestCase):
 
     def test_only_files_of_the_mod_are_taken(self):
         names = ["common/a.txt", "descriptor.mod", "../common/a.txt", "/common/a.txt", ".git/config", "history/wars/a.txt", "submods/x/common/a.txt"]
-        self.assertEqual([n for n in names if divided_colonies.wanted(n)], ["common/a.txt"])
+        self.assertEqual([n for n in names if divided_colonies.wanted(n)], ["common/a.txt", "submods/x/common/a.txt"])
+
+    def test_the_newest_branch_is_downloaded_once(self):
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, "w") as z:
+            z.writestr("top-1/common/country_tags/a.txt", "AAA = 1")
+        pages = {"branches?per_page=100": [{"commit": {"sha": "old"}}, {"commit": {"sha": "new"}}],
+                 "commits/old": {"commit": {"committer": {"date": "2026-01-01T00:00:00Z"}}}, "commits/new": {"commit": {"committer": {"date": "2027-01-01T00:00:00Z"}}}}
+        asked = []
+
+        def fetch(address, timeout=30):
+            page = address.removeprefix(divided_colonies.HOME + "/")
+            asked.append(page)
+            return archive.getvalue() if page == "zipball/new" else json.dumps(pages[page]).encode()
+
+        def offline(address, timeout=30):
+            raise OSError("no connection")
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(divided_colonies, "DOWNLOAD", Path(folder) / "d"), mock.patch.object(divided_colonies, "log"):
+            with mock.patch.object(divided_colonies, "fetch", offline):
+                self.assertIsNone(divided_colonies.newest())
+            with mock.patch.object(divided_colonies, "fetch", fetch):
+                for _ in range(2):
+                    source, name = divided_colonies.newest()
+            self.assertEqual((asked.count("zipball/new"), "2027-01-01" in name), (1, True))
+            self.assertEqual(divided_colonies.files_of(source), {"common/country_tags/a.txt": b"AAA = 1"})
+            with mock.patch.object(divided_colonies, "fetch", offline):
+                self.assertIn("last download", divided_colonies.newest()[1])
+
+
+class AtlanticTests(unittest.TestCase):
+    def test_wishes_are_added_to_the_right_ideas(self):
+        text = "".join(f"{g} = {{\n\tai_will_do = {{\n\t\tfactor = 0.9\n\t}}\n}}\n" for g in ("trade_ideas", "exploration_ideas", "expansion_ideas"))
+        eager = atlantic_colonists.eager(text)
+        self.assertEqual([p.count("atlantic_european_country") for p in re.split(r"^(?=\w+_ideas = )", eager, flags=re.M)[1:]], [0, 2, 1])
+        self.assertEqual(eager.count("{"), eager.count("}"))
+
+    def test_an_unknown_idea_file_is_left_alone(self):
+        from shared import Problem
+        with self.assertRaises(Problem):
+            atlantic_colonists.eager("exploration_ideas = { }\nexpansion_ideas = { ai_will_do = { factor = 1 } }")
 
 
 if __name__ == "__main__":

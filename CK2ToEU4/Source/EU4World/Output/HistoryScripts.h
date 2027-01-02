@@ -10,8 +10,11 @@ namespace helpers
 // Runs history.py, which adds what the options in configuration.txt ask for: events, storylines, missions and decisions.
 void addHistory(const std::filesystem::path& modFolder, bool askClaude);
 
-// Runs divided_colonies.py, which puts the Divided Colonies mod into this one.
+// Runs divided_colonies.py, which puts the newest version of the Divided Colonies mod into this one.
 void addDividedColonies(const std::filesystem::path& modFolder);
+
+// Runs atlantic_colonists.py, which makes the countries on Europe's Atlantic coast want colonies, whatever their tags.
+void addAtlanticColonists(const std::filesystem::path& modFolder);
 
 // Runs test_mod.py, which reports to the log and to test_report.txt in the mod.
 void testMod(const std::filesystem::path& modFolder);
